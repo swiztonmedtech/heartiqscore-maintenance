@@ -1,0 +1,178 @@
+:root {
+    --gold: #c9a25d;
+    /* matches logo gold */
+    --gold-text: #9a7633;
+    /* logo gold darkened for text on white: 4.2:1 vs 2.4:1, passes WCAG AA for large text */
+    --dark: #4a4a4a;
+    /* logo charcoal */
+    --light: #ffffff;
+    --muted: #6e6e6e;
+    /* 5.1:1 on white, passes WCAG AA for body text */
+    --bg: var(--light);
+    --text: var(--dark);
+    --border: #eee;
+}
+
+[data-theme="dark"] {
+    --bg: #151515;
+    --text: #f2f2f2;
+    --gold-text: var(--gold);
+    --muted: #b9b9b9;
+    --border: #2a2a2a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.logo {
+    max-width: 420px;
+    width: 80%;
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    /* "MAINTENANCE" with this letter-spacing overflows a 320px phone at the full 2.2rem */
+    font-size: clamp(1.5rem, 8vw, 2.2rem);
+    letter-spacing: 0.15em;
+    color: var(--gold-text);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.6;
+}
+
+.subtitle__line {
+    display: block;
+}
+
+/* Author display:block would otherwise beat the browser's [hidden] rule */
+.subtitle__line[hidden] {
+    display: none;
+}
+
+/* The return time is the one fact visitors need, so it gets full-strength text, not the muted tone */
+.back-time {
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.countdown {
+    margin-bottom: 1.25rem;
+    /* Scales with the viewport so a days-included value (11 characters) still fits on a 320px phone */
+    font-size: clamp(2.75rem, 13.5vw, 7rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    /* Fixed-width digits stop the timer from jittering as numbers change each second */
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.countdown--done {
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: normal;
+    color: var(--muted);
+}
+
+footer {
+    width: 100%;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 200ms ease, color 200ms ease;
+}
+
+.theme-toggle__icon {
+    display: inline-flex;
+    align-items: center;
+}
+
+.theme-toggle svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-sun {
+    display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+    display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+    display: none;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Phones in landscape: the full-size logo pushes the countdown below the fold */
+@media (max-height: 500px) {
+    .logo {
+        max-width: 220px;
+        margin-bottom: 1.25rem;
+    }
+
+    .countdown {
+        font-size: 3.75rem;
+    }
+}
